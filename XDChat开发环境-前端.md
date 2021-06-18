@@ -191,3 +191,32 @@ Vue.prototype.putRequest=putRequest;
 Vue.prototype.deleteRequest=deleteRequest;
 
 ```
+## 聊天页面组件引入与环境配置
+控制台输入命令安装需要的工具包在开发环境上：
+```
+npm install sass-loader --save-dev
+cnpm install node-sass --save-dev
+```
+添加完成，package.json：
+```
+ "devDependencies": {
+    "@vue/cli-plugin-babel": "~4.5.0",
+    "@vue/cli-plugin-router": "~4.5.0",
+    "@vue/cli-plugin-vuex": "~4.5.0",
+    "@vue/cli-service": "~4.5.0",
+    "node-sass": "^4.14.1",
+    "sass-loader": "^8.0.2",
+    "vue-template-compiler": "^2.6.11"
+  },
+```
+新建store文件夹，store.js如下：  
+main.js文件中引入store.js
+```
+import store from './store/index'
+new Vue({
+  router,
+  store,//这里需要注意
+  render: h => h(App)
+}).$mount('#app')
+
+```
